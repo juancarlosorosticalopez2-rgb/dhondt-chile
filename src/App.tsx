@@ -14,11 +14,11 @@ import { MethodologyModule } from './components/methodology/MethodologyModule';
 type TabId = 'aprende' | 'simulador' | 'estrategia' | 'recursos' | 'metodologia';
 
 const TABS: { id: TabId; label: string; icon: typeof GraduationCap }[] = [
+  { id: 'metodologia', label: 'Metodología', icon: Scale },
   { id: 'aprende', label: 'Aprende', icon: GraduationCap },
   { id: 'simulador', label: 'Simulador', icon: Calculator },
   { id: 'estrategia', label: 'Estrategia', icon: TrendingUp },
   { id: 'recursos', label: 'Recursos', icon: FolderDown },
-  { id: 'metodologia', label: 'Metodología', icon: Scale },
 ];
 
 function tabFromHash(hash: string): TabId {
