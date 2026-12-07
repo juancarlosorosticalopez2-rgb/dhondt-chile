@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Plataforma interactiva de simulación y estrategia electoral con método D'Hondt (Ley 18.700, Chile)",
+  "homepage": "https://dhondt-chile.pages.dev",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

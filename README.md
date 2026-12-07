@@ -31,6 +31,20 @@ npm run preview  # sirve el build
 
 El build queda en `dist/` y puede desplegarse en cualquier hosting estático.
 
+## Despliegue
+
+- **Repositorio:** https://github.com/juancarlosorosticalopez2-rgb/dhondt-chile
+- **Producción:** https://dhondt-chile.pages.dev (Cloudflare Pages)
+
+Para publicar una nueva versión:
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name dhondt-chile --branch main
+```
+
+Wrangler requiere autenticación previa con `npx wrangler login` (OAuth) o una variable `CLOUDFLARE_API_TOKEN`.
+
 ## Estructura
 
 ```
