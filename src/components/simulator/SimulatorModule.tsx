@@ -13,6 +13,13 @@ import {
 } from 'lucide-react';
 import type { ElectionResult, Scenario, SimOptions } from '../../types';
 import { PRESETS, PRESET_ORDER } from '../../data/presets';
+import {
+  CIRCUNSCRIPCIONES,
+  DISTRITOS,
+  territoryById,
+  territoryOptionLabel,
+  territoryTitle,
+} from '../../data/territories';
 import { csvToScenario, CSV_TEMPLATE, scenarioToCsv } from '../../lib/csv';
 import { formatNumber, formatPercent } from '../../lib/format';
 import { downloadText, parseScenarioJson } from '../../lib/scenario';
@@ -88,7 +95,7 @@ export function SimulatorModule({
           </Badge>
         }
         title="Simulador en tiempo real"
-        description="Edita pactos, partidos y votos. La matriz, la Cifra Repartidora y la nómina de electos se recalculan en el cliente, sin recargar la página."
+        description="Edita pactos, partidos y votos. La matriz, la Cifra Repartidora y la nómina de electos se recalculan en el cliente, sin recargar la página. Cobertura: 28 distritos y 16 circunscripciones senatoriales."
         actions={
           <Button variant="secondary" size="sm" onClick={onOpenResources}>
             Exportar reporte
@@ -112,25 +119,52 @@ export function SimulatorModule({
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="preset-select" className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-              Cargar ejemplo
+              Territorio o ejemplo
             </label>
             <Select
               id="preset-select"
               value=""
               onChange={(event) => {
-                if (event.target.value) onLoadPreset(event.target.value);
+                const value = event.target.value;
+                if (!value) return;
+                if (value.startsWith('preset:')) {
+                  onLoadPreset(value.slice('preset:'.length));
+                  return;
+                }
+                const territory = territoryById(value.slice('territory:'.length));
+                if (!territory) return;
+                onChangeScenario({ ...scenario, name: territoryTitle(territory), M: territory.magnitude });
               }}
-              className="min-w-[210px] !py-1.5"
+              className="min-w-[280px] !py-1.5"
             >
               <option value="" disabled>
-                Elegir escenario…
+                Elegir distrito, circunscripción o ejemplo…
               </option>
-              {PRESET_ORDER.map((key) => (
-                <option key={key} value={key}>
-                  {PRESETS[key].label}
-                </option>
-              ))}
+              <optgroup label="Ejemplos con datos">
+                {PRESET_ORDER.map((key) => (
+                  <option key={key} value={`preset:${key}`}>
+                    {PRESETS[key].label}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label={`Diputados · ${DISTRITOS.length} distritos`}>
+                {DISTRITOS.map((territory) => (
+                  <option key={territory.id} value={`territory:${territory.id}`}>
+                    {territoryOptionLabel(territory)}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label={`Senadores · ${CIRCUNSCRIPCIONES.length} circunscripciones`}>
+                {CIRCUNSCRIPCIONES.map((territory) => (
+                  <option key={territory.id} value={`territory:${territory.id}`}>
+                    {territoryOptionLabel(territory)}
+                  </option>
+                ))}
+              </optgroup>
             </Select>
+            <span className="text-[10px] leading-snug text-muted">
+              Distritos: asignación SERVEL 2026 (aplica desde 2029). M queda editable abajo.
+            </span>
           </div>
           <Button variant="secondary" size="sm" className="!py-2" onClick={() => setBulkOpen((value) => !value)}>
             <Upload className="h-3.5 w-3.5" /> Carga masiva

@@ -25,10 +25,10 @@ export const PRESET_ORDER = ['d10', 'senado', 'd1'] as const;
 
 export const PRESETS: Record<string, { label: string; short: string; scenario: Scenario }> = {
   d10: {
-    label: 'Distrito 10 · Santiago (M = 8)',
+    label: 'Distrito 10 · Metropolitana (M = 8)',
     short: 'Distrito 10',
     scenario: {
-      name: 'Distrito 10 · Santiago',
+      name: 'Distrito 10 · Metropolitana',
       M: 8,
       nullVotes: 18450,
       blankVotes: 0,
@@ -98,10 +98,10 @@ export const PRESETS: Record<string, { label: string; short: string; scenario: S
     },
   },
   senado: {
-    label: 'Senado · Región Metropolitana (M = 5)',
+    label: 'Circunscripción 7 · Metropolitana (M = 5)',
     short: 'Senado RM',
     scenario: {
-      name: 'Senado · Región Metropolitana',
+      name: 'Circunscripción 7 · Metropolitana',
       M: 5,
       nullVotes: 42100,
       blankVotes: 0,

@@ -8,6 +8,7 @@ Todo el cálculo ocurre en el navegador: no hay backend, no se envían datos y l
 
 - **Aprende** · visualizador paso a paso del algoritmo, matriz didáctica, procedimiento jerárquico de 3 niveles, exclusión de nulos/blancos y glosario.
 - **Simulador** · editor de pactos, partidos y candidaturas; magnitud M de 2 a 10; matriz de cocientes; Cifra Repartidora; desglose por pacto, partido y voto preferencial; umbral electoral y corrección de paridad; carga masiva CSV/JSON.
+- **Cobertura territorial** · los 28 distritos de diputados (155 escaños) y las 16 circunscripciones senatoriales (50 escaños). El selector de territorio ajusta el nombre y la magnitud M del escenario.
 - **Estrategia** · demostrador de unidad de listas, efecto arrastre, umbral efectivo de Lijphart y análisis marginal conectado al simulador.
 - **Recursos** · acta de escrutinio, exportación/importación JSON y CSV, reporte PNG y reporte PDF vía impresión del navegador.
 
@@ -91,6 +92,13 @@ Corrección posterior a la asignación: si la nómina electa de un pacto queda d
 ### Análisis marginal
 
 Para cada pacto se busca, por búsqueda binaria sobre el propio motor, el mínimo de votos adicionales que cambia la repartición a su favor. Luego se compara la asignación resultante con la línea base para identificar al pacto que perdería el escaño.
+
+### Magnitudes territoriales
+
+- **Diputados:** 28 distritos y 155 escaños según la Resolución O-129/2026 del SERVEL (Diario Oficial, abril 2026), que actualiza la asignación con el Censo 2024 y aplica desde las elecciones de 2029. La app conserva además la magnitud anterior de cada distrito modificado.
+- **Senadores:** 16 circunscripciones, una por región, con 50 escaños en total (Ley 18.700, art. 190). Ñuble es la circunscripción 16.
+
+El selector de territorio del simulador usa la nueva asignación de diputados; M sigue siendo editable para simular distribuciones anteriores o escenarios hipotéticos.
 
 ## Formatos de datos
 
