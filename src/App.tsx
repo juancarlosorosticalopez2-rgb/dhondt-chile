@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calculator, FolderDown, GraduationCap, TrendingUp } from 'lucide-react';
+import { Calculator, FolderDown, GraduationCap, Scale, TrendingUp } from 'lucide-react';
 import type { Scenario, SimOptions } from './types';
 import { DEFAULT_OPTIONS, PRESETS, cloneScenario } from './data/presets';
 import { computeElection, computeMarginal } from './lib/dhondt';
@@ -9,19 +9,23 @@ import { LearnModule } from './components/learn/LearnModule';
 import { SimulatorModule } from './components/simulator/SimulatorModule';
 import { StrategyModule } from './components/strategy/StrategyModule';
 import { ResourcesModule } from './components/resources/ResourcesModule';
+import { MethodologyModule } from './components/methodology/MethodologyModule';
 
-type TabId = 'aprende' | 'simulador' | 'estrategia' | 'recursos';
+type TabId = 'aprende' | 'simulador' | 'estrategia' | 'recursos' | 'metodologia';
 
 const TABS: { id: TabId; label: string; icon: typeof GraduationCap }[] = [
   { id: 'aprende', label: 'Aprende', icon: GraduationCap },
   { id: 'simulador', label: 'Simulador', icon: Calculator },
   { id: 'estrategia', label: 'Estrategia', icon: TrendingUp },
   { id: 'recursos', label: 'Recursos', icon: FolderDown },
+  { id: 'metodologia', label: 'Metodología', icon: Scale },
 ];
 
 function tabFromHash(hash: string): TabId {
   const clean = hash.replace('#', '').toLowerCase();
-  if (clean === 'aprende' || clean === 'simulador' || clean === 'estrategia' || clean === 'recursos') return clean;
+  if (clean === 'aprende' || clean === 'simulador' || clean === 'estrategia' || clean === 'recursos' || clean === 'metodologia') {
+    return clean;
+  }
   return 'simulador';
 }
 
@@ -158,6 +162,7 @@ export default function App() {
                 onChangeOptions={setOptions}
               />
             ) : null}
+            {id === 'metodologia' ? <MethodologyModule /> : null}
           </div>
         ))}
       </main>

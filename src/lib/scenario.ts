@@ -1,5 +1,6 @@
 import type { Candidate, Gender, Pact, Party, Scenario, ScenarioExport, SimOptions, ThresholdMode } from '../types';
 import { DEFAULT_OPTIONS, PACT_COLORS, uid } from '../data/presets';
+import { territoryById } from '../data/territories';
 import { clamp } from './format';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -87,6 +88,9 @@ export function normalizeScenario(input: unknown): Scenario {
     nullVotes: Math.max(0, Math.round(asNumber(raw.nullVotes))),
     blankVotes: Math.max(0, Math.round(asNumber(raw.blankVotes))),
     pacts,
+    territoryId:
+      typeof raw.territoryId === 'string' && territoryById(raw.territoryId) ? raw.territoryId : undefined,
+    sourceLabel: typeof raw.sourceLabel === 'string' ? raw.sourceLabel.slice(0, 160) : undefined,
   };
 }
 

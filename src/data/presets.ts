@@ -32,6 +32,7 @@ export const PRESETS: Record<string, { label: string; short: string; scenario: S
       M: 8,
       nullVotes: 18450,
       blankVotes: 0,
+      territoryId: 'dip-10',
       pacts: [
         {
           id: 'p1',
@@ -105,6 +106,7 @@ export const PRESETS: Record<string, { label: string; short: string; scenario: S
       M: 5,
       nullVotes: 42100,
       blankVotes: 0,
+      territoryId: 'sen-7',
       pacts: [
         {
           id: 'p1',
@@ -169,6 +171,7 @@ export const PRESETS: Record<string, { label: string; short: string; scenario: S
       M: 3,
       nullVotes: 4200,
       blankVotes: 0,
+      territoryId: 'dip-1',
       pacts: [
         {
           id: 'p1',

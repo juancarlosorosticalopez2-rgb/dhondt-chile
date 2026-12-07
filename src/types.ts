@@ -26,6 +26,10 @@ export interface Scenario {
   nullVotes: number;
   blankVotes: number;
   pacts: Pact[];
+  /** Territorio electoral activo (id del catálogo de distritos/circunscripciones). */
+  territoryId?: string;
+  /** Procedencia del escenario: resultado oficial, proyección o ejemplo. */
+  sourceLabel?: string;
 }
 
 export type ThresholdMode = 'none' | 'five' | 'five-or-bench';

@@ -26,6 +26,7 @@ import { downloadText, parseScenarioJson } from '../../lib/scenario';
 import { Badge, Button, Card, Input, SectionHeading, Select, Stat, Textarea, Toggle } from '../ui';
 import { PactEditor } from './PactEditor';
 import { QuotientMatrix } from './QuotientMatrix';
+import { RealDataCard } from './RealDataCard';
 import { ResultsBreakdown } from './ResultsBreakdown';
 
 interface SimulatorModuleProps {
@@ -133,7 +134,13 @@ export function SimulatorModule({
                 }
                 const territory = territoryById(value.slice('territory:'.length));
                 if (!territory) return;
-                onChangeScenario({ ...scenario, name: territoryTitle(territory), M: territory.magnitude });
+                onChangeScenario({
+                  ...scenario,
+                  name: territoryTitle(territory),
+                  M: territory.magnitude,
+                  territoryId: territory.id,
+                  sourceLabel: undefined,
+                });
               }}
               className="min-w-[280px] !py-1.5"
             >
@@ -326,6 +333,13 @@ export function SimulatorModule({
         </div>
       </Card>
 
+      <RealDataCard
+        scenario={scenario}
+        options={options}
+        onChangeScenario={onChangeScenario}
+        onChangeOptions={onChangeOptions}
+      />
+
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat
           label="Votos válidos (base)"
@@ -369,11 +383,11 @@ export function SimulatorModule({
         </span>
       </div>
 
-      <div className="grid items-start gap-6 xl:grid-cols-12">
-        <div className="xl:col-span-5">
+      <div className="grid min-w-0 items-start gap-6 xl:grid-cols-12">
+        <div className="min-w-0 xl:col-span-5">
           <PactEditor scenario={scenario} onChange={onChangeScenario} />
         </div>
-        <div className="flex flex-col gap-6 xl:col-span-7">
+        <div className="flex min-w-0 flex-col gap-6 xl:col-span-7">
           <QuotientMatrix result={result} />
           <ResultsBreakdown result={result} />
         </div>

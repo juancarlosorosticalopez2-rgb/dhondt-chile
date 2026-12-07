@@ -191,11 +191,20 @@ export function computeElection(scenario: Scenario, options: SimOptions): Electi
       index: party.partyIndex,
       votes: party.votes,
     }));
-    const partyQuotients = sortedQuotients(partyItems, seats).slice(0, Math.max(0, seats));
     const partySeats = new Map<string, number>();
-    partyQuotients.forEach((winner) => {
-      partySeats.set(winner.id, (partySeats.get(winner.id) ?? 0) + 1);
-    });
+    let assignedPartySeats = 0;
+    for (const winner of sortedQuotients(partyItems, seats)) {
+      if (assignedPartySeats >= seats) break;
+      const party = entry.parties.find((item) => item.id === winner.id);
+      if (!party) continue;
+      const current = partySeats.get(winner.id) ?? 0;
+      // Un partido no puede recibir más escaños que candidaturas tenga.
+      // El escaño excedente pasa al siguiente cociente del pacto.
+      if (current >= party.candidates.length) continue;
+      partySeats.set(winner.id, current + 1);
+      assignedPartySeats += 1;
+    }
+    unfilledSeats += Math.max(0, seats - assignedPartySeats);
 
     const partyResults: PartyResult[] = entry.parties.map((party) => {
       const partySeatCount = partySeats.get(party.id) ?? 0;
